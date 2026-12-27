@@ -1,28 +1,18 @@
-# بوت ديسكورد السوالف
+# Discord Roast Bot
 
-## المتطلبات
-- Python 3.10+
-- Discord Bot Token
-- Gemini API key
+## Render settings
+- Runtime: Python 3
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `python bot.py`
+- Instance: Free Web Service (may sleep after 15 minutes without inbound HTTP requests)
 
-## التشغيل محلياً
-1. انسخ `.env.example` إلى `.env`.
-2. ضع التوكن والمفتاح في `.env`.
-3. ثبّت الحزم: `pip install -r requirements.txt`
-4. شغّل: `python bot.py`
+## Environment Variables
+- `DISCORD_TOKEN` — Discord bot token
+- `GEMINI_API_KEY` — Google AI Studio API key
+- `GEMINI_MODEL` — optional; defaults to `gemini-2.5-flash`
+- `CHAT_CHANNEL_ID` — optional; `0` means all channels
+- `REPLY_CHANCE` — optional; defaults to `0.16`
+- `COOLDOWN_SECONDS` — optional; defaults to `25`
 
-## إعداد Discord Developer Portal
-1. أنشئ Application ثم Bot.
-2. من Bot فعّل **Message Content Intent**.
-3. انسخ Bot Token وضعه في `DISCORD_TOKEN`.
-4. من OAuth2 > URL Generator اختر `bot` و `Send Messages`, `Read Message History`.
-5. افتح رابط الدعوة وأضف البوت إلى سيرفرك.
-
-## السلوك
-- يرد على منشن البوت دائماً.
-- يرد عفوياً باحتمال مضبوط في `REPLY_CHANCE`.
-- يحتفظ بآخر 14 رسالة في كل قناة أثناء عمله.
-- `!تكلم موضوع` يجبره على الرد.
-- `!مسح_السياق` يمسح سياق القناة للمشرفين.
-
-لا تضع `.env` أو التوكن في GitHub. إذا انكشف التوكن، أعد ضبطه من Discord Developer Portal.
+Enable Message Content Intent in Discord Developer Portal > Bot.
+Never commit API keys or bot tokens to GitHub.
